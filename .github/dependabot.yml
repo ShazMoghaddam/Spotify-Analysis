@@ -16,7 +16,8 @@ updates:
         patterns: ["*"]
         exclude-patterns: ["bezel-charts"]
 
-  # The GitHub Actions in the workflows, in one pull request a month.
+  # The GitHub Actions in the workflows, in one pull request a month. This includes the Bezel Charts
+  # workflow that Redraw charts uses, so it moves forward with each Bezel Charts release.
   - package-ecosystem: github-actions
     directory: /
     schedule:
