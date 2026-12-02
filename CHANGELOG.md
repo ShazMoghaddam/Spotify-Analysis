@@ -16,6 +16,9 @@ All notable changes to this project are listed here. Versions are dated by month
 - The checks can be run by hand from the Actions tab
 - Removed the fixed random seed from `findings/build.py`. Bezel Charts has drawn the same SVG every time
   since 1.11.0, so it was no longer needed. The charts are unchanged
+- The Redraw charts workflow now uses the shared one from Bezel Charts 1.12.1, so a fix there reaches every
+  project. It works the same, but the step that runs the new packages can only read the repository, and
+  running it on main by hand now explains itself instead of being skipped
 
 ## v2026.11 · November 2026
 
