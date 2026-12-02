@@ -17,7 +17,7 @@ try:
 except ImportError:
     import analysis as an
 
-SKY, ORANGE, PINK, YELLOW = "#56B4E9", "#E69F00", "#CC79A7", "#F0E442"
+SKY, ORANGE, PINK, YELLOW = "#0072B2", "#E69F00", "#CC79A7", "#F0E442"
 STYLE = {"theme": "dark", "corners": 8}
 WIDE = {**STYLE, "width": 720}
 TILE = {**STYLE, "width": 236}
