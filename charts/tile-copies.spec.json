@@ -1,0 +1,28 @@
+{
+  "options": {
+    "color": [
+      "#56B4E9",
+      "#E69F00"
+    ],
+    "corners": 8,
+    "decimals": 0,
+    "heading": "Same song, two scores",
+    "height": 128,
+    "labels": [
+      "Album",
+      "Compilation"
+    ],
+    "showValues": true,
+    "stat": "none",
+    "theme": "dark",
+    "values": [
+      [
+        78,
+        46
+      ]
+    ],
+    "width": 236
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

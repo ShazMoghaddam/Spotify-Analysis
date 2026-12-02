@@ -1,0 +1,42 @@
+{
+  "options": {
+    "color": [
+      "#56B4E9",
+      "#CC79A7"
+    ],
+    "corners": 8,
+    "decimals": 0,
+    "heading": "Typical score of clean and explicit songs, by release year",
+    "height": 230,
+    "labels": [
+      "2000 to 2009",
+      "2010 to 2014",
+      "2015 to 2019",
+      "2020 to 2025"
+    ],
+    "series": [
+      "Clean",
+      "Explicit"
+    ],
+    "showValues": true,
+    "stat": "none",
+    "theme": "dark",
+    "values": [
+      [
+        57,
+        56,
+        56,
+        52
+      ],
+      [
+        64,
+        62,
+        65,
+        65
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

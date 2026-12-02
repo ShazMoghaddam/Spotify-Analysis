@@ -1,0 +1,43 @@
+{
+  "options": {
+    "color": [
+      "#E69F00",
+      "#56B4E9",
+      "#56B4E9",
+      "#56B4E9",
+      "#56B4E9",
+      "#56B4E9",
+      "#56B4E9"
+    ],
+    "corners": 8,
+    "decimals": 0,
+    "heading": "Typical song score, by length in minutes",
+    "height": 220,
+    "labels": [
+      "Under 2",
+      "2 to 2.5",
+      "2.5 to 3",
+      "3 to 3.5",
+      "3.5 to 4",
+      "4 to 5",
+      "5 and over"
+    ],
+    "showValues": true,
+    "stat": "none",
+    "theme": "dark",
+    "values": [
+      [
+        41,
+        47,
+        55,
+        61,
+        63,
+        61,
+        56
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

@@ -1,0 +1,37 @@
+{
+  "options": {
+    "color": "#CC79A7",
+    "corners": 8,
+    "decimals": 0,
+    "heading": "Share of songs marked explicit, by decade of release",
+    "height": 220,
+    "highlight": "none",
+    "labels": [
+      "1960s",
+      "1970s",
+      "1980s",
+      "1990s",
+      "2000s",
+      "2010s",
+      "2020s"
+    ],
+    "showValues": true,
+    "stat": "none",
+    "suffix": "%",
+    "theme": "dark",
+    "values": [
+      [
+        0,
+        3,
+        4,
+        22,
+        14,
+        25,
+        30
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

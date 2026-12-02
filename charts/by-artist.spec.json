@@ -1,0 +1,34 @@
+{
+  "options": {
+    "color": "#56B4E9",
+    "corners": 8,
+    "decimals": 0,
+    "heading": "Typical song score, by how popular its artist is",
+    "height": 220,
+    "highlight": "none",
+    "labels": [
+      "Under 50",
+      "50s",
+      "60s",
+      "70s",
+      "80s",
+      "90 and up"
+    ],
+    "showValues": true,
+    "stat": "none",
+    "theme": "dark",
+    "values": [
+      [
+        33,
+        47,
+        58,
+        66,
+        65,
+        70
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}
