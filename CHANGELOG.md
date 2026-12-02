@@ -8,6 +8,14 @@ All notable changes to this project are listed here. Versions are dated by month
   and compare it byte for byte, so a new Bezel Charts release could fail them on unrelated pull requests.
   Future upgrades come as a Dependabot pull request, with the charts redrawn on that branch before merging
 - Charts redrawn with Bezel Charts 1.12.0. The numbers are unchanged; only small drawing details differ
+- New Redraw charts workflow: on Dependabot's pull requests it redraws the charts, commits them to the same
+  pull request and runs the checks again. It stops without committing if anything other than the charts
+  changes. It can also be run by hand on any branch except main
+- Dependabot now gives bezel-charts a pull request of its own, groups the other Python packages into one,
+  and groups the GitHub Actions into one
+- The checks can be run by hand from the Actions tab
+- Removed the fixed random seed from `findings/build.py`. Bezel Charts has drawn the same SVG every time
+  since 1.11.0, so it was no longer needed. The charts are unchanged
 
 ## v2026.11 · November 2026
 

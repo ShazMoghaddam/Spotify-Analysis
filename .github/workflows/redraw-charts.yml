@@ -1,0 +1,78 @@
+name: Redraw charts
+
+# A new version of bezel-charts can change how the charts look, which fails the Checks workflow until they're
+# redrawn. On Dependabot's pull requests this workflow redraws them and commits them to the same pull request,
+# then runs the checks again on that commit, so the pull request is ready to review and merge.
+#
+# Only the charts may change. If the redraw changes the data or the findings too, it stops without committing,
+# as that's a real change that needs a person to look at it.
+#
+# It can also be run by hand from the Actions tab on any branch except main.
+on:
+  pull_request:
+    paths: ["requirements*.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write # to commit the redrawn charts
+  actions: write # to start the Checks workflow on that commit
+
+concurrency:
+  group: redraw-charts-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  redraw:
+    # Dependabot's pull requests from this repo, or a run by hand on a branch other than main
+    if: >-
+      (github.event_name == 'pull_request'
+        && github.event.pull_request.user.login == 'dependabot[bot]'
+        && github.event.pull_request.head.repo.full_name == github.repository)
+      || (github.event_name == 'workflow_dispatch' && github.ref_name != github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.BRANCH }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Redraw the charts
+        run: |
+          python data/prepare.py
+          python findings/build.py
+      - name: Check only the charts changed
+        run: |
+          other=$(git status --porcelain -- . ':!charts')
+          if [ -n "$other" ]; then
+            echo "::error::The redraw changed more than the charts, so it needs a look by hand:"
+            echo "$other"
+            exit 1
+          fi
+      - name: Commit the charts and run the checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          changed=$(git status --porcelain -- charts)
+          if [ -z "$changed" ]; then
+            echo "The charts are already up to date." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          version=$(grep -oE 'bezel-charts==[0-9.]+' requirements.txt | cut -d= -f3)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add charts
+          git commit -m "Redraw charts for bezel-charts $version" -m "Only the charts changed. The data and findings are the same."
+          git push origin "HEAD:$BRANCH"
+          gh workflow run checks.yml --ref "$BRANCH"
+          {
+            echo "### Redrew $(echo "$changed" | wc -l) charts for bezel-charts $version"
+            echo
+            echo "$changed" | sed 's/^.. /- /'
+            echo
+            echo "The data and findings didn't change. Checks are running on the new commit."
+          } >> "$GITHUB_STEP_SUMMARY"
