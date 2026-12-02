@@ -19,6 +19,10 @@ All notable changes to this project are listed here. Versions are dated by month
 - The Redraw charts workflow now uses the shared one from Bezel Charts 1.12.1, so a fix there reaches every
   project. It works the same, but the step that runs the new packages can only read the repository, and
   running it on main by hand now explains itself instead of being skipped
+- Each chart now has a data snapshot next to it (`charts/<name>.spec.json`, from Bezel Charts 1.13.0): the
+  exact data and options it was drawn from. If a future Bezel Charts release changes what a chart says, not
+  just how it looks, the Redraw charts workflow stops and asks for a look instead of committing. Bezel Charts
+  is now 1.13.0, which draws every chart exactly as before
 
 ## v2026.11 · November 2026
 

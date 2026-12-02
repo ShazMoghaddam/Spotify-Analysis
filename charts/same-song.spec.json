@@ -1,0 +1,36 @@
+{
+  "options": {
+    "color": [
+      "#56B4E9",
+      "#E69F00"
+    ],
+    "corners": 8,
+    "decimals": 0,
+    "heading": "Typical score for the same song, on each of its releases",
+    "height": 230,
+    "labels": [
+      "Album and compilation (50 songs)",
+      "Album and single (214 songs)"
+    ],
+    "series": [
+      "On the album",
+      "On the other release"
+    ],
+    "showValues": true,
+    "stat": "none",
+    "theme": "dark",
+    "values": [
+      [
+        78,
+        76
+      ],
+      [
+        46,
+        64
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

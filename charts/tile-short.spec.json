@@ -1,0 +1,18 @@
+{
+  "options": {
+    "color": "#E69F00",
+    "corners": 8,
+    "heading": "Songs since 2020",
+    "labels": [
+      "under 3 minutes"
+    ],
+    "suffix": "%",
+    "theme": "dark",
+    "values": [
+      47
+    ],
+    "width": 236
+  },
+  "spec": "bezel-charts/1",
+  "type": "gauge"
+}
