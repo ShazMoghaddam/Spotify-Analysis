@@ -1,2 +1,2 @@
-bezel-charts==1.13.0
+bezel-charts==1.18.1
 pandas>=3.1.1
